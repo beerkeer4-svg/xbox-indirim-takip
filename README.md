@@ -41,19 +41,14 @@ No account, no backend, no analytics. Everything runs locally in your browser.
 
 ## Install
 
-### From the Chrome Web Store
-
-Not published yet. Until the listing is live, install from source below.
-
-### From source (unpacked)
+Copy `keys.example.js` to `keys.js` and fill in your own read keys for
+Metacritic and OpenCritic (see [Development](#development)). The extension works
+without them - review scores are just skipped.
 
 1. Clone the repository.
-2. Copy `keys.example.js` to `keys.js` and fill in your own read keys for
-   Metacritic and OpenCritic (see [Development](#development)). The extension
-   works without them - review scores are just skipped.
-3. Open `chrome://extensions`, enable **Developer mode**.
-4. Click **Load unpacked** and select the repository folder.
-5. Open <https://www.xbox.com/tr-TR/games/all-games> and the toolbar appears.
+2. Open `chrome://extensions`, enable **Developer mode**.
+3. Click **Load unpacked** and select the repository folder.
+4. Open <https://www.xbox.com/tr-TR/games/all-games> and the toolbar appears.
 
 ## Development
 
