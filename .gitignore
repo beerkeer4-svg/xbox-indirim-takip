@@ -1,0 +1,13 @@
+# Local secrets — never commit
+keys.js
+
+# Build output
+dist/*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log

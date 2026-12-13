@@ -1,0 +1,20 @@
+{
+  "updated": "2026-10-19",
+  "note": "Xbox'un büyük mevsimsel indirim dönemleri geçmiş yıllardaki tarihlere göre tahmin edilmiştir. Kesin tarih değildir.",
+  "sources": [
+    "https://news.xbox.com/",
+    "https://www.purexbox.com/news",
+    "https://www.xbox.com/tr-TR/promotions/sales"
+  ],
+  "sales": [
+    { "id": "halloween-2026", "name": "Halloween Sale", "start": "2026-10-23", "end": "2026-11-02" },
+    { "id": "black-friday-2026", "name": "Black Friday Sale", "start": "2026-11-18", "end": "2026-12-02" },
+    { "id": "countdown-2026", "name": "Countdown Sale", "start": "2026-12-17", "end": "2027-01-02" },
+    { "id": "lunar-2027", "name": "Lunar New Year Sale", "start": "2027-01-27", "end": "2027-02-09" },
+    { "id": "spring-2027", "name": "Spring Sale", "start": "2027-03-24", "end": "2027-04-07" },
+    { "id": "summer-2027", "name": "Summer Sale", "start": "2027-06-24", "end": "2027-07-15" },
+    { "id": "halloween-2027", "name": "Halloween Sale", "start": "2027-10-22", "end": "2027-11-01" },
+    { "id": "black-friday-2027", "name": "Black Friday Sale", "start": "2027-11-17", "end": "2027-12-01" },
+    { "id": "countdown-2027", "name": "Countdown Sale", "start": "2027-12-16", "end": "2028-01-02" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "updated": "2026-10-19",
+  "note": "Xbox abonelik ürünlerinin kimlikleri ve adları. Oyun verisindeki includedWithPassesProductIds alanı bu kimliklerle eşleştirilir.",
+  "passes": {
+    "CFQ7TTC0KHS0": "Xbox Game Pass Ultimate",
+    "CFQ7TTC0P85B": "Xbox Game Pass Premium",
+    "CFQ7TTC0K5DJ": "Xbox Game Pass Essential",
+    "CFQ7TTC0KGQ8": "PC Game Pass",
+    "CFQ7TTC0K6L8": "Konsol İçin Xbox Game Pass",
+    "CFQ7TTC0K5DH": "EA Play",
+    "CFQ7TTC0QH5H": "Ubisoft+ Premium"
+  }
+}

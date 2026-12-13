@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Xbox İndirim Takip - Gelişmiş Panel</title>
+  <link rel="stylesheet" href="deals.css" />
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="logo"><span class="dot"></span> Xbox İndirim <span class="sub">panel</span></div>
+      <div class="spacer"></div>
+      <div id="status" class="status">Yükleniyor...</div>
+      <button id="cartBtn" class="cartbtn" type="button" title="Sepet bütçesi" aria-controls="cartPanel" aria-expanded="false">🛒 Sepet <b id="cartCount">0</b></button>
+      <button id="refreshBtn" class="icon" title="Yenile">⟳</button>
+      <button id="optionsBtn" class="icon" title="Ayarlar">⚙</button>
+    </div>
+
+    <div class="statsline">
+      <span><b id="sCount">0</b> oyun</span>
+      <span><b id="sDeals">0</b> fırsat</span>
+      <span><b id="sWatch">0</b> takip</span>
+      <span><b id="sGP">0</b> GP</span>
+      <span><b id="sShown">0</b> gösterilen</span>
+      <span class="muted" id="sUpdate">-</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="deals">Fırsatlar</button>
+      <button class="tab" data-tab="upcoming">Yaklaşan</button>
+      <button class="tab" data-tab="secret">Gizli TR</button>
+      <button class="tab" data-tab="watch">Takip</button>
+      <button class="tab" data-tab="all">Tümü</button>
+      <button class="tab" data-tab="hidden">Gizlenen</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="fSearch" type="text" placeholder="Oyun, yayıncı, geliştirici…" />
+      <select id="fDisc"></select>
+      <button id="filterToggle" class="ghost" type="button">Filtreler</button>
+      <select id="fSortPrimary" title="Sıralama"></select>
+      <button id="fSortDir" class="icon" type="button" title="Sıralama yönü">↓</button>
+      <details class="sort-adv">
+        <summary>Çoklu</summary>
+        <div id="sortFields" class="sort-fields"></div>
+        <div id="sortActive" class="sort-active"></div>
+      </details>
+      <span class="hint" title="Tahmini indirim tarihleri, oyunun geçmiş indirim aralığı ve büyük indirim takvimine göre hesaplanır. Garanti değildir.">ⓘ</span>
+    </div>
+
+    <div id="advFilters" class="advfilters">
+      <select id="fCat"><option value="">Tüm kategoriler</option></select>
+      <input id="fMinPrice" type="number" min="0" placeholder="Min ₺" />
+      <input id="fMaxPrice" type="number" min="0" placeholder="Maks ₺" />
+      <select id="fPegi"><option value="">Tüm PEGI</option></select>
+      <select id="fRating"></select>
+      <select id="fPlatform"><option value="">Tüm platformlar</option></select>
+      <select id="fPublisher"><option value="">Tüm yayıncılar</option></select>
+      <label class="chk"><input id="fOnlyMnk" type="checkbox" /> Klavye/fare</label>
+      <label class="chk"><input id="fOnlySteamTr" type="checkbox" /> Steam'de TR</label>
+      <label class="chk"><input id="fOnlyGamePass" type="checkbox" /> Abonelik</label>
+      <label class="chk"><input id="fOnlyDealSoon" type="checkbox" /> 24s içinde biten</label>
+      <label class="chk"><input id="fOnlyEstimates" type="checkbox" /> Yakında indirim</label>
+      <label class="chk"><input id="fOnlyPriced" type="checkbox" /> Fiyatı olan</label>
+      <label class="chk"><input id="fActive" type="checkbox" checked /> Süresi geçmemiş</label>
+    </div>
+  </header>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" style="display:none">Sonuç bulunamadı.</div>
+  </main>
+
+  <aside id="cartPanel" class="cartpanel" hidden aria-label="Sepet bütçesi">
+    <div class="cp-head">
+      <b>🛒 Sepet bütçesi</b>
+      <button id="cartClose" class="icon" type="button" title="Kapat">✕</button>
+    </div>
+    <label class="cp-budget">Bütçem
+      <input id="cartBudget" type="number" min="0" step="10" placeholder="ör. 1000" />
+      <span>₺</span>
+    </label>
+    <div id="cartSummary" class="cp-sum"></div>
+    <div id="cartList" class="cp-list"></div>
+    <div class="cp-actions">
+      <button id="cartCopy" class="ghost" type="button">Listeyi kopyala</button>
+      <button id="cartClear" class="ghost" type="button">Sepeti boşalt</button>
+    </div>
+    <div class="cp-note muted">Sepet yalnızca bu tarayıcıda tutulur; satın alma yapılmaz. Fiyatlar son taramadaki Xbox Türkiye fiyatlarıdır.</div>
+  </aside>
+
+  <div id="modal" class="modal">
+    <div class="sheet">
+      <div class="hero" id="mHero"><button class="close" id="mClose">✕</button></div>
+      <div class="content">
+        <div class="row">
+          <img class="poster" id="mPoster" alt="" />
+          <div class="info">
+            <h2 id="mTitle"></h2>
+            <div id="mPrice" class="mprice"></div>
+            <div id="mKv"></div>
+            <div class="actions">
+              <a id="mBuy" class="buy" target="_blank" rel="noopener">Mağazada aç ↗</a>
+              <button id="mWatch" class="ghost">☆ Takip et</button>
+              <button id="mCart" class="ghost">🛒 Sepete ekle</button>
+              <button id="mHide" class="ghost">🙈 Gizle</button>
+            </div>
+          </div>
+        </div>
+        <div class="desc" id="mDesc"></div>
+        <div id="mHistoryWrap" class="history" style="display:none">
+          <h3>Fiyat geçmişi</h3>
+          <div id="mHistory"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="deals.js"></script>
+</body>
+</html>
+

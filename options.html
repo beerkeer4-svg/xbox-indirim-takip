@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<title>Xbox İndirim Takip - Ayarlar</title>
+<style>
+  :root { --bg:#0a0f0c; --card:#141b16; --card2:#1a231c; --line:#24301f; --text:#e8f2e8; --muted:#8fa38c; --green:#107c10; --lime:#9bf00b; --red:#e04a4a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+  h1 { font-size: 21px; margin: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+  h2 { font-size: 14px; margin: 0 0 14px; color: var(--lime); text-transform: uppercase; letter-spacing: .6px; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid #1c2718; }
+  .row:last-child { border-bottom: 0; }
+  .row .lbl { flex: 1; }
+  .row .lbl small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  input[type="number"], select { background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 8px 10px; font: 13px inherit; width: 110px; }
+  input[type="number"]:focus, select:focus { outline: none; border-color: var(--green); }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 6px 0 2px; }
+  .srcbox { border-top: 1px solid #1c2718; margin-top: 4px; padding: 6px 0 2px; }
+  .srcbox > summary { cursor: pointer; font-size: 12px; color: var(--lime); list-style: none; }
+  .srcbox > summary::-webkit-details-marker { display: none; }
+  .srcbox > summary::before { content: "▸ "; }
+  .srcbox[open] > summary::before { content: "▾ "; }
+  .srcbox .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding-top: 8px; }
+  .srcbox .chk { font-size: 12px; }
+  label.chk { display: flex; align-items: center; gap: 7px; color: #cfe0cf; font-size: 13px; cursor: pointer; }
+  label.chk input { width: 16px; height: 16px; accent-color: var(--green); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  button { background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 9px; padding: 10px 15px; font: 13px inherit; cursor: pointer; }
+  button:hover { border-color: var(--green); }
+  button.primary { background: var(--green); border-color: var(--green); font-weight: 700; }
+  button.danger { border-color: #5a2222; color: #ffb3b3; }
+  .info { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .info b { color: var(--text); }
+  .toast { position: fixed; right: 20px; bottom: 20px; background: #0d1a0d; border: 1px solid #2a5a12; color: #c8ff7a; padding: 11px 16px; border-radius: 10px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="dot"></span><h1>Xbox İndirim Takip — Ayarlar</h1></header>
+
+  <div class="card">
+    <h2>Katalog</h2>
+    <div class="row">
+      <div class="lbl">Platformlar<small>Hangi Xbox platformlarındaki oyunlar çekilsin?</small></div>
+    </div>
+    <div class="checks" id="playWith">
+      <label class="chk"><input type="checkbox" value="XboxSeriesX|S"> Xbox Series X|S</label>
+      <label class="chk"><input type="checkbox" value="XboxOne"> Xbox One</label>
+      <label class="chk"><input type="checkbox" value="PC"> PC</label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="lbl">Diller<small>Türkçe destekli oyunlar için tr-TR seçili kalsın.</small></div>
+    </div>
+    <div class="checks" id="languages">
+      <label class="chk"><input type="checkbox" value="tr-TR"> Türkçe (tr-TR)</label>
+      <label class="chk"><input type="checkbox" value="en-US"> İngilizce (en-US)</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Bildirimler</h2>
+    <div class="row">
+      <div class="lbl">Bildirimler açık</div>
+      <input type="checkbox" id="notifyEnabled" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Minimum indirim<small>Bu yüzdenin altındaki indirimler bildirilmez.</small></div>
+      <select id="notifyMinDiscount">
+        <option value="10">%10</option>
+        <option value="20">%20</option>
+        <option value="30">%30</option>
+        <option value="40">%40</option>
+        <option value="50">%50</option>
+        <option value="60">%60</option>
+        <option value="70">%70</option>
+        <option value="80">%80</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="lbl">Sadece takip listem<small>Açıkken yalnızca yıldızladığın oyunlar için bildirim gelir.</small></div>
+      <input type="checkbox" id="notifyWatchlistOnly" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Fiyat düşüşlerini de bildir</div>
+      <input type="checkbox" id="notifyPriceDrops" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Takip listemde indirim bitince bildir</div>
+      <input type="checkbox" id="notifyDealEnded" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">İndirim bitmek üzere<small>Takipteki bir oyunun indirimi bitmeden bildirim gönderilir.</small></div>
+      <input type="checkbox" id="notifyDealSoon" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Kaç saat önce?<small>Varsayılan 24 saat. Her indirim için yalnızca bir kez bildirilir.</small></div>
+      <input type="number" id="notifyDealSoonHours" min="1" max="168" step="1" />
+    </div>
+    <div class="actions" style="margin-top:12px">
+      <button id="testNotify">🔔 Test bildirimi gönder</button>
+    </div>
+    <div class="info" style="margin-top:8px">
+      Bildirimin görünmesi için Windows bildirimleri açık olmalı (Chrome bildirimleri "Rahatsız etmeyin" modunda gizlenir).
+      İlk çalıştırmada bildirim gönderilmez; fiyatlar sessizce kaydedilir ve <b>sonraki</b> değişikliklerde haber verilir.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Görünüm ve Ek Bilgiler</h2>
+    <div class="row">
+      <div class="lbl">Tüm sonuçları otomatik yükle<small>Oyun sayfası açılınca "Daha fazla yükle" düğmesine tek tek basmak yerine sonuçları kendiliğinden yükler. Paneldeki "⏬ Tümünü yükle" düğmesiyle istediğin an da başlatabilirsin.</small></div>
+      <input type="checkbox" id="autoLoadAll" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Otomatik yükleme sınırı (oyun)<small>Performans için üst sınır. 0 = sınırsız (17.000+ oyunda sayfa ağırlaşabilir). Varsayılan 1500.</small></div>
+      <input type="number" id="autoLoadCap" min="0" max="20000" step="100" />
+    </div>
+    <div class="row">
+      <div class="lbl">Koyu mod<small>xbox.com sayfasını ters çevirerek karartır; sayfa düzeni bozulmaz.</small></div>
+      <input type="checkbox" id="uiDark" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Steam Türkçe kontrolü<small>Xbox'da Türkçe yazmayan adayların Steam sürümünde Türkçe olup olmadığını kontrol eder (önbellekli, hız sınırlı).</small></div>
+      <input type="checkbox" id="steamCheckEnabled" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Gizli Türkçe adayları<small>Xbox detayında "Türkçe" yazmayan indirimli oyunları da tarar; Steam'de Türkçe varsa "TR? Steam" rozetiyle gösterir. Xbox listesinde TR olan oyunlarda Steam kontrolü yapılmaz (zaten TR oluyor).</small></div>
+      <input type="checkbox" id="steamCandidates" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Aday tarama derinliği (sayfa)<small>Her yenilemede indirim sıralı kaç sayfa (25 oyun) taranır. Varsayılan 8; artırmak daha çok aday bulur ama taramayı uzatır.</small></div>
+      <input type="number" id="candidatePages" min="1" max="40" step="1" />
+    </div>
+    <div class="row">
+      <div class="lbl">Tahmini indirim notları<small>İndirimsiz oyunlarda geçmiş indirim aralığı ve büyük indirim takvimine göre tahmini tarih gösterir.</small></div>
+      <input type="checkbox" id="showEstimates" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">İnceleme puanları<small>Kartlarda seçili eleştirmen kaynaklarının puanlarını gösterir.</small></div>
+      <input type="checkbox" id="showScores" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <details class="srcbox">
+      <summary>Puan kaynakları <span id="srcCount"></span></summary>
+      <div class="checks" id="reviewSources">
+        <label class="chk"><input type="checkbox" value="mc"> Metacritic</label>
+        <label class="chk"><input type="checkbox" value="oc"> OpenCritic</label>
+        <label class="chk"><input type="checkbox" value="ign"> IGN</label>
+        <label class="chk"><input type="checkbox" value="eg"> Eurogamer</label>
+        <label class="chk"><input type="checkbox" value="gs"> GameSpot</label>
+        <label class="chk"><input type="checkbox" value="pcg"> PC Gamer</label>
+        <label class="chk"><input type="checkbox" value="gi"> Game Informer</label>
+        <label class="chk"><input type="checkbox" value="poly"> Polygon</label>
+        <label class="chk"><input type="checkbox" value="dest"> Destructoid</label>
+        <label class="chk"><input type="checkbox" value="gr"> GamesRadar+</label>
+        <label class="chk"><input type="checkbox" value="vg247"> VG247</label>
+        <label class="chk"><input type="checkbox" value="guard"> Guardian</label>
+        <label class="chk"><input type="checkbox" value="rps"> Rock, Paper, Shotgun</label>
+        <label class="chk"><input type="checkbox" value="gb"> Giant Bomb</label>
+      </div>
+    </details>
+    <div class="info" id="reviewInfo" style="margin-top:10px">Puan bilgisi yükleniyor...</div>
+    <div class="row" style="margin-top:8px">
+      <div class="lbl">Oynanış süreleri (HowLongToBeat)<small>Kartlarda oyun adı ile fiyat arasında "ana hikâye" süresi gösterilir; üzerine gelince ana+yan ve %100 süreleri görünür.</small></div>
+      <input type="checkbox" id="showPlaytime" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="info" id="playtimeInfo" style="margin-top:6px">Oynanış süresi bilgisi yükleniyor...</div>
+    <div class="actions" style="margin-top:10px">
+      <button id="clearReviews" class="danger">Puan önbelleğini temizle</button>
+      <button id="clearPlaytime" class="danger">Süre önbelleğini temizle</button>
+    </div>
+    <div class="info" style="margin-top:8px">
+      Puanlar <b>Metacritic</b> ve <b>OpenCritic</b> API'lerinden alınır; IGN, Eurogamer ve diğer eleştirmen puanları OpenCritic'in inceleme listesinden okunur. Oynanış süreleri <b>HowLongToBeat</b>'ten alınır; süreler alınırken arka planda kısa süreliğine bir HowLongToBeat sekmesi açılır ve ~20 saniye sonra kendiliğinden kapanır. Oyun başına bir kez çekilip <b>30 gün</b> (süreler <b>90 gün</b>) saklanır; bulunamayan kayıtlar 7/14 gün sonra yeniden denenir.
+    </div>
+    <div class="info" id="steamInfo" style="margin-top:10px">Steam bilgisi yükleniyor...</div>
+    <div class="info" id="calendarInfo" style="margin-top:8px">Takvim bilgisi yükleniyor...</div>
+    <div class="info" id="passesInfo" style="margin-top:8px">Abonelik bilgisi yükleniyor...</div>
+    <div class="actions" style="margin-top:12px">
+      <button id="clearSteam" class="danger">Steam önbelleğini temizle</button>
+    </div>
+    <div class="info" style="margin-top:10px">
+      Tahminler <b>garanti değildir</b>. Steam kontrolü <b>store.steampowered.com</b> genel API'sini kullanır; Steam'de Türkçe olmaması Xbox sürümünde de olmadığı anlamına gelmez.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Yenileme</h2>
+    <div class="row">
+      <div class="lbl">Kontrol sıklığı (dakika)<small>En az 5 dakika. Varsayılan 30.</small></div>
+      <input type="number" id="refreshMinutes" min="5" max="1440" step="5" />
+    </div>
+    <div class="row">
+      <div class="lbl">Kademeli tarama<small>Açıkken sık yenilemeler yalnızca indirimli sayfaları çeker (~5 sn). Kapalıysa her yenileme tam tarama yapar (~100 sn).</small></div>
+      <input type="checkbox" id="fastRefresh" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Tam tarama sıklığı (saat)<small>Kademeli taramada tüm katalog bu aralıkta bir taranır. Varsayılan 3.</small></div>
+      <input type="number" id="fullRefreshHours" min="1" max="72" step="1" />
+    </div>
+    <div class="row">
+      <div class="lbl">Günlük otomatik güncelleme<small>Her gün seçilen saatte katalog tam taranır ve klavye/fare listesi PureXbox'tan yenilenir. Tarayıcı kapalıysa açıldığında çalışır.</small></div>
+      <input type="checkbox" id="dailyUpdateEnabled" style="width:18px;height:18px;accent-color:#107c10">
+    </div>
+    <div class="row">
+      <div class="lbl">Günlük güncelleme saati<small>Yerel saat. Varsayılan 06:00.</small></div>
+      <select id="dailyUpdateHour">
+        <option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option>
+        <option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option>
+        <option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option>
+        <option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option>
+        <option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option>
+        <option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button id="save" class="primary">Kaydet</button>
+      <button id="refreshNow">Şimdi yenile</button>
+      <button id="refreshFull">Şimdi tam tara</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Klavye / Fare Desteği</h2>
+    <div class="info" id="mnkInfo">Yükleniyor...</div>
+    <div class="actions" style="margin-top:12px">
+      <button id="updateMnk">Listeyi PureXbox'tan güncelle</button>
+    </div>
+    <div class="info" style="margin-top:10px">
+      Kaynak: <b>purexbox.com</b> — "All Xbox Games With Mouse &amp; Keyboard Support". Güncelleme önce sekme açmadan arka planda dener; site koruması engellerse sayfayı açar ve liste orada otomatik alınır. Günlük otomatik güncelleme hiçbir zaman sekme açmaz.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Veriler</h2>
+    <div class="info" id="statusInfo">Durum yükleniyor...</div>
+    <div class="actions" style="margin-top:12px">
+      <button id="clearData" class="danger">Oyun verilerini temizle</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="shared.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
+

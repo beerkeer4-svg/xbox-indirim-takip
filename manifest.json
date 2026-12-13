@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Xbox İndirim Takip",
+  "version": "1.15.1",
+  "description": "Xbox Türkiye indirimlerini orijinal sayfada çoklu ölçütle sırala; tek tıkla tüm sonuçları yükle; Metacritic/OpenCritic/IGN/Eurogamer + 10 eleştirmen puanı, HowLongToBeat oynanış süreleri, Xbox yıldızları, Steam'de gizli Türkçe, Game Pass rozeti, indirim bitiş sayacı, koyu mod, günlük otomatik güncelleme, tahmini indirim tarihleri, takip ve bildirim.",
+  "permissions": ["storage", "unlimitedStorage", "alarms", "notifications", "scripting", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": [
+    "https://www.xbox.com/*",
+    "https://emerald.xboxservices.com/*",
+    "https://www.purexbox.com/*",
+    "https://store.steampowered.com/*",
+    "https://backend.metacritic.com/*",
+    "https://api.opencritic.com/*",
+    "https://howlongtobeat.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Xbox İndirim Takip",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.xbox.com/tr-TR/games/*",
+        "https://www.xbox.com/tr-tr/games/*"
+      ],
+      "js": ["shared.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.purexbox.com/guides/all-xbox-games-with-mouse-and-keyboard-support*"
+      ],
+      "js": ["purexbox.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["https://www.xbox.com/*"]
+    }
+  ]
+}

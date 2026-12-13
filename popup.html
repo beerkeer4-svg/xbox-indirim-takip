@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<title>Xbox İndirim</title>
+<style>
+  :root { --bg:#0b0f0c; --card:#121814; --line:#20291f; --text:#e8f2e8; --muted:#8fa38c; --green:#107c10; --lime:#9bf00b; --red:#e05a5a; }
+  * { box-sizing: border-box; }
+  body { width: 330px; margin: 0; background: var(--bg); color: var(--text); font: 13px "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex: 0 0 auto; }
+  .title { font-weight: 600; font-size: 13px; }
+  .spacer { flex: 1; }
+  .status { font-size: 10px; color: var(--muted); white-space: nowrap; }
+  .ibtn { background: transparent; border: 0; color: var(--muted); font-size: 14px; cursor: pointer; padding: 3px 5px; border-radius: 5px; }
+  .ibtn:hover { background: #1a2218; color: var(--text); }
+  .summary { padding: 8px 12px 0; font-size: 11px; color: var(--muted); }
+  .summary b { color: var(--text); font-weight: 600; }
+  .section { padding: 10px 12px 3px; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: #6f826c; font-weight: 600; }
+  .hint { padding: 0 12px 4px; font-size: 10px; color: #6f826c; }
+  .hint[hidden] { display: none; }
+  .list { padding: 0 6px 6px; display: flex; flex-direction: column; }
+  .item { display: flex; align-items: center; gap: 9px; padding: 7px 6px; border-radius: 6px; cursor: pointer; }
+  .item:hover { background: var(--card); }
+  .item img { width: 26px; height: 34px; object-fit: cover; border-radius: 4px; background: #0d120e; flex: 0 0 auto; }
+  .item .info { min-width: 0; flex: 1; }
+  .item .name { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .price { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .item .price b { color: var(--lime); font-weight: 600; }
+  .off { font-size: 11px; font-weight: 700; color: var(--red); flex: 0 0 auto; }
+  .empty { color: var(--muted); font-size: 12px; padding: 10px 6px; text-align: center; }
+  footer { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+  button.f { flex: 1; background: var(--card); border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 7px; font: 12px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  button.f:hover { border-color: var(--green); }
+  button.f.primary { background: var(--green); border-color: var(--green); font-weight: 600; color: #fff; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="dot"></span>
+    <span class="title">Xbox İndirim</span>
+    <span class="spacer"></span>
+    <span id="status" class="status">…</span>
+    <button id="refresh" class="ibtn" type="button" title="Yenile">⟳</button>
+  </header>
+
+  <div class="summary">
+    <b id="sTotal">0</b> oyun · <b id="sDeals">0</b> fırsat · <b id="sWatch">0</b> takip<span id="sGPWrap" hidden> · <b id="sGP">0</b> GP</span>
+  </div>
+
+  <div class="section" title="Mini panelde seçtiğin filtrelere göre en son eklenen oyunlar">Yeni eklenenler</div>
+  <div id="filterHint" class="hint" hidden></div>
+  <div id="list" class="list"></div>
+
+  <footer>
+    <button id="openDeals" class="f primary">Paneli aç</button>
+    <button id="options" class="f">Ayarlar</button>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
