@@ -1,5 +1,9 @@
 # Xbox İndirim Takip (Xbox Deals Tracker)
 
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![Manifest V3](https://img.shields.io/badge/manifest-v3-green)
+![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+
 A Chrome extension that turns the Turkish Xbox store into a proper deal tracker:
 multi-criteria sorting right on the store page, critic scores, playtime data,
 price history, and notifications when a watched game drops.
@@ -39,7 +43,7 @@ No account, no backend, no analytics. Everything runs locally in your browser.
 
 ### From the Chrome Web Store
 
-Store listing: *coming soon*
+Not published yet. Until the listing is live, install from source below.
 
 ### From source (unpacked)
 
